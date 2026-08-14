@@ -1,0 +1,15 @@
+# 统一行尾，避免 Windows CRLF / Linux LF 混用
+* text=auto
+
+# 文本文件统一 LF
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+
+# 二进制文件不转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
