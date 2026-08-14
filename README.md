@@ -1,10 +1,17 @@
-# 龙虾个人管理系统模板
+# AutoClaw 个人管理系统模板
 
-一套给**龙虾（AutoClaw / OpenClaw）用户**的个人自治管理体系模板。用「规 / 序 / 物」三维结构，把 AI 助手日常积累的经验教训，组织成一个可检索、可维护、可持续沉淀的体系——而不是散落在 AGENTS.md / MEMORY.md 里越来越臃肿。
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/sjmsltx/lobster-mgmt-template)](https://github.com/sjmsltx/lobster-mgmt-template/releases)
+[![Platform](https://img.shields.io/badge/platform-AutoClaw-orange.svg)](https://github.com/openclaw/openclaw)
+[![Language](https://img.shields.io/badge/中文-EN-brightgreen.svg)](README_EN.md)
+
+> English version: [README_EN.md](README_EN.md)
+
+一套给 **AutoClaw**（智谱 AutoGLM 团队的桌面 AI 助手，基于 OpenClaw 内核）用户的个人自治管理体系模板。用「规 / 序 / 物」三维结构，把 AI 助手日常积累的经验教训，组织成一个可检索、可维护、可持续沉淀的体系——而不是散落在 AGENTS.md / MEMORY.md 里越来越臃肿。
 
 ## 它解决什么问题
 
-龙虾用户常见痛点：AGENTS.md 越写越长、MEMORY.md 记一堆东西找不到、每次踩坑重蹈覆辙、经验不沉淀、文件乱放。
+AutoClaw 用户常见痛点：AGENTS.md 越写越长、MEMORY.md 记一堆东西找不到、每次踩坑重蹈覆辙、经验不沉淀、文件乱放。
 
 这套体系把内容**分层、编号、索引**，让 AI 助手能：
 - 干活前查「规」——什么该做、什么红线
@@ -57,7 +64,7 @@ D:\管理系统\                    ← 你的系统根目录（可自定义）
 | 月度审计 | 每月 1 日 | 索引完整性、重复合并、过期清理 |
 | 每日备份 | 每天 | 镜像备份到目标盘 |
 
-> 维护机制可用龙虾的 cron 定时任务实现（见 `templates/` 里的说明）。
+> 维护机制可用 AutoClaw 的 cron 定时任务实现（见 `templates/` 里的说明）。
 
 ## 隐私说明
 
