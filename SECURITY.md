@@ -4,7 +4,7 @@
 
 如果你发现任何安全漏洞，请**不要**在公开 Issue 中披露。请通过 GitHub 的私密方式报告：
 
-- 使用 [GitHub Security Advisory](https://github.com/sjmsltx/lobster-mgmt-template/security/advisories/new)（推荐）
+- 使用 [GitHub Security Advisory](https://github.com/sjmsltx/autoclaw-mgmt-template/security/advisories/new)（推荐）
 - 或联系维护者
 
 我们会尽快响应并处理。

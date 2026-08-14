@@ -5,7 +5,7 @@
 遇到问题，按以下顺序：
 
 1. 看 [README.md](README.md) 和 `templates/` 里的示例
-2. 搜索已有 [Issues](https://github.com/sjmsltx/lobster-mgmt-template/issues)
+2. 搜索已有 [Issues](https://github.com/sjmsltx/autoclaw-mgmt-template/issues)
 3. 没找到答案 → 提一个新 Issue（用 Issue 模板）
 
 ## 提问时请包含

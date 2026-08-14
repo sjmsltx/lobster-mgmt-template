@@ -1,7 +1,7 @@
 # AutoClaw 个人管理系统模板
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/sjmsltx/lobster-mgmt-template)](https://github.com/sjmsltx/lobster-mgmt-template/releases)
+[![Release](https://img.shields.io/github/v/release/sjmsltx/autoclaw-mgmt-template)](https://github.com/sjmsltx/autoclaw-mgmt-template/releases)
 [![Platform](https://img.shields.io/badge/platform-AutoClaw-orange.svg)](https://github.com/openclaw/openclaw)
 [![Language](https://img.shields.io/badge/中文-EN-brightgreen.svg)](README_EN.md)
 
