@@ -1,0 +1,23 @@
+# 日志与临时文件
+*.log
+*.tmp
+_log/
+
+# 备份产物
+*_backup/
+_backup_log.txt
+
+# 敏感配置（密钥/个人信息，绝不提交）
+.env
+*.key
+config.local.*
+secrets/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
