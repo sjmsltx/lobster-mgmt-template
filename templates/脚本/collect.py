@@ -22,6 +22,8 @@ import os, re, sys, json, argparse, datetime
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECTION = "## 待入库"
+# 必须是「独立成行的标题」才算已有区块——用 `in` 判断会被正文里提到「## 待入库」的句子误判成已有
+SECTION_RE = re.compile(r"^##\s*待入库\s*$", re.M)
 KEYWORDS = ["教训", "经验", "坑", "根因", "结论", "复用", "修复", "关键", "注意",
             "陷阱", "silently", "绕过", "绕开", "别再", "下次", "避免", "重要", "要命"]
 RULE_HINTS = ["以后", "一律", "必须", "禁止", "规矩", "原则", "红线", "规则", "规范", "不准", "切忌"]
@@ -56,7 +58,7 @@ def candidates(text):
         if re.match(r"^#{2,4}\s", ln):
             head = ln.strip("# ").strip()[:24]
             continue
-        if SECTION in ln:
+        if re.match(r"^##\s*待入库", ln):
             break
         s = ln.strip()
         if not s or s.startswith("|") and re.match(r"^\|[\s\-:|]+\|$", s):
@@ -110,8 +112,9 @@ def main():
             if not f.endswith(".md"):
                 continue
             s = open(os.path.join(nd, f), encoding="utf-8-sig").read()
-            if SECTION in s:
-                rows = len([l for l in s.split(SECTION)[1].split("\n") if l.strip().startswith("| EX") or (l.strip().startswith("|") and "候选条目" not in l and "---" not in l)])
+            if SECTION_RE.search(s):
+                after = s.split(SECTION)[1] if SECTION in s else ""
+                rows = len([l for l in after.split("\n") if l.strip().startswith("|") and "候选条目" not in l and "---" not in l])
                 print(f"  {f}：待入库候选约 {rows} 行")
                 found += 1
         print(f"共 {found} 篇笔记带 {SECTION} 区块（周末批量确认时看这些）")
@@ -125,7 +128,7 @@ def main():
         sys.exit(2)
     text = open(note, encoding="utf-8-sig").read()
     name = os.path.basename(note)
-    if SECTION in text:
+    if SECTION_RE.search(text):
         print(f"SKIP {name} 已有 {SECTION} 区块，无需重复收集")
         return
     rows = candidates(text)
