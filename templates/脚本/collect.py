@@ -31,9 +31,11 @@ def cfg():
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
     if os.path.exists(p):
         try:
-            return json.load(open(p, encoding="utf-8"))
-        except Exception:
-            pass
+            # 用 utf-8-sig：Windows 工具（PowerShell Out-File 等）写出的 JSON 常带 BOM，
+            # 用 utf-8 读会残留 \ufeff 导致 json 解析失败且被 except 静静吞掉
+            return json.load(open(p, encoding="utf-8-sig"))
+        except Exception as e:
+            print(f"WARN config.json 解析失败（{e}），改用默认笔记目录")
     return {}
 
 
@@ -107,7 +109,7 @@ def main():
         for f in sorted(os.listdir(nd), reverse=True):
             if not f.endswith(".md"):
                 continue
-            s = open(os.path.join(nd, f), encoding="utf-8").read()
+            s = open(os.path.join(nd, f), encoding="utf-8-sig").read()
             if SECTION in s:
                 rows = len([l for l in s.split(SECTION)[1].split("\n") if l.strip().startswith("| EX") or (l.strip().startswith("|") and "候选条目" not in l and "---" not in l)])
                 print(f"  {f}：待入库候选约 {rows} 行")
@@ -121,7 +123,7 @@ def main():
     if not note:
         print(f"NO_NOTE 最近 {a.days} 天没有日记（目录：{nd}）")
         sys.exit(2)
-    text = open(note, encoding="utf-8").read()
+    text = open(note, encoding="utf-8-sig").read()
     name = os.path.basename(note)
     if SECTION in text:
         print(f"SKIP {name} 已有 {SECTION} 区块，无需重复收集")
